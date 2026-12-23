@@ -1,8 +1,7 @@
 
 "use strict";
 
-const API_URL = "http://localhost:5000/api/todos";
-
+const API_URL = "https://daylight-todo-app-1.onrender.com/api/todos";
 const taskForm = document.querySelector("#task-form");
 const taskInput = document.querySelector("#task-input");
 const taskList = document.querySelector("#task-list");
