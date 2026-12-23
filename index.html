@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>Daylight — To-do list</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daylight home">
+        <span class="brand-mark" aria-hidden="true">d</span>
+        <span>daylight<span class="brand-period">.</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Your space to focus</span>
+    </header>
+
+    <section class="welcome" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A LITTLE PROGRESS, EVERY DAY</p>
+        <h1 id="page-title">Make today <span>count.</span></h1>
+        <p class="welcome-copy">One thing at a time. You’ve got this.</p>
+      </div>
+      <div class="date-card" aria-label="Today's date">
+        <span class="date-sun" aria-hidden="true">✳</span>
+        <span id="today-date"></span>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Task summary">
+      <article class="summary-card summary-total">
+        <span class="summary-icon" aria-hidden="true">✦</span>
+        <div>
+          <p class="summary-label">All tasks</p>
+          <p class="summary-value" id="total-count">0</p>
+        </div>
+        <span class="summary-caption">on your list</span>
+      </article>
+      <article class="summary-card summary-pending">
+        <span class="summary-icon" aria-hidden="true">◷</span>
+        <div>
+          <p class="summary-label">To do</p>
+          <p class="summary-value" id="pending-count">0</p>
+        </div>
+        <span class="summary-caption">still to come</span>
+      </article>
+      <article class="summary-card summary-completed">
+        <span class="summary-icon" aria-hidden="true">✓</span>
+        <div>
+          <p class="summary-label">Completed</p>
+          <p class="summary-value" id="completed-count">0</p>
+        </div>
+        <span class="summary-caption">little wins</span>
+      </article>
+    </section>
+
+    <section class="task-panel" aria-labelledby="tasks-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR CHECKLIST</p>
+          <h2 id="tasks-heading">Today’s tasks</h2>
+        </div>
+        <span class="task-total-pill"><span id="list-count">0</span> <span id="list-count-label">tasks</span></span>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <label class="visually-hidden" for="task-input">Add a task</label>
+        <span class="input-plus" aria-hidden="true">＋</span>
+        <input id="task-input" name="task" type="text" maxlength="180" placeholder="What would you like to get done?" autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+      </form>
+
+      <div class="list-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter tasks">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span id="all-tab-count">0</span></button>
+          <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">Pending <span id="pending-tab-count">0</span></button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed <span id="completed-tab-count">0</span></button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-illustration" aria-hidden="true">✿</span>
+        <h3 id="empty-title">A fresh start</h3>
+        <p id="empty-copy">Add your first task and make today yours.</p>
+      </div>
+      <p class="storage-note"><span aria-hidden="true">↻</span> Your tasks are saved automatically on this device.</p>
+    </section>
+
+    <footer class="footer-note">Small steps add up to big things <span aria-hidden="true">✳</span></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
